@@ -35,11 +35,114 @@ e = employee, m = manager, d = department; this is a Self Join + Department Join
 <img width="1250" height="783" alt="image" src="https://github.com/user-attachments/assets/9af8fbbd-723a-4ef4-bd98-baec77297049" />
 
 
+****6. List all employees who work in the same department as their manager.****
+
+For your HR EMPLOYEES table, use a self-join because the employee and manager are both in the same table:
+******SELECT e.employee_id,******
+       ******e.first_name,******
+       ******e.last_name,******
+       ******e.department_id,******
+       ******e.manager_id******
+******FROM employees e******
+******JOIN employees m******
+  ******ON e.manager_id = m.employee_id******
+******WHERE e.department_id = m.department_id;******
+Easy explanation
+e = employee
+m = manager
+e.manager_id = m.employee_id → finds the employee's manager.
+e.department_id = m.department_id → checks that both belong to the same department.
+
+<img width="814" height="788" alt="image" src="https://github.com/user-attachments/assets/cda59705-551b-4470-a905-c9da1d739b35" />
+
+
+******7. Show employees whose salary is greater than their manager’s salary.******
+
+Use a self-join because both the employee and manager are in the EMPLOYEES table:
+Easy explanation
+e = Employee
+m = Manager
+e.manager_id = m.employee_id → finds the employee's manager.
+e.salary > m.salary → employee earns more than their manager.
+
+******SELECT e.employee_id,******
+       ******e.first_name,******
+       ******e.last_name,******
+       ******e.salary,******
+       ******m.first_name AS manager_name,******
+       ******m.salary AS manager_salary******
+******FROM employees e******
+******JOIN employees m******
+  ******ON e.manager_id = m.employee_id******
+******WHERE e.salary > m.salary;******
+
+<img width="1247" height="753" alt="image" src="https://github.com/user-attachments/assets/5b0b8fb0-a340-4842-b3e5-7c81818188d9" />
+
+
+******8. Display department name and the number of employees in each department.******
+
+For the HR schema, we need DEPARTMENTS + EMPLOYEES and GROUP BY.
+
+****SELECT d.department_name,****
+       ****COUNT(e.employee_id) AS employee_count****
+****FROM departments d****
+****LEFT JOIN employees e****
+  ****ON d.department_id = e.department_id****
+****GROUP BY d.department_name;****
+Easy explanation
+JOIN → connects departments with employees.
+COUNT(e.employee_id) → counts employees in each department.
+GROUP BY d.department_name → makes one result for each department.
+LEFT JOIN → also shows departments having 0 employees.
+
+<img width="660" height="667" alt="image" src="https://github.com/user-attachments/assets/61e3475a-c71b-493b-9a17-7659c05d82b2" />
 
 
 
+******9. Write a query to show employees and their job grades based on salary range******
+
+If you are using the HR EMPLOYEES table, you can assign job grades based on salary using CASE.
+********SELECT first_name,********
+       ********last_name,********
+       ********salary,********
+       ********CASE********
+           ********WHEN salary < 5000 THEN 'Grade C'********
+           ********WHEN salary BETWEEN 5000 AND 9999 THEN 'Grade B'********
+           ********WHEN salary >= 10000 THEN 'Grade A'********
+       ********END AS job_grade********
+FROM employees;
+Easy explanation
+CASE checks the employee's salary range.
+Based on the salary, it assigns Grade A, B, or C.
+****The salary ranges above are examples. If question gives specific salary ranges/grades, use those ranges in the CASE.****
+
+<img width="645" height="757" alt="image" src="https://github.com/user-attachments/assets/225ca2e8-6f3b-4d6a-b4ac-2cfccb8a997d" />
 
 
+
+10. List all departments, including those with no employees.
+
+For HR schema, use a LEFT JOIN:
+
+****SELECT d.department_id,****
+       ****d.department_name****
+****FROM departments d****
+****LEFT JOIN employees e****
+  ****ON d.department_id = e.department_id****
+****GROUP BY d.department_id, d.department_name;****
+****Easy explanation****
+****DEPARTMENTS is the left table.****
+****LEFT JOIN ensures all departments are displayed.****
+****Even if a department has no employees, it will still appear.****
+
+********Shorter version:********
+
+********SELECT department_id, department_name********
+********FROM departments;********
+
+********Actually, for this exact question, the shorter query is enough because you're only asked to list departments, not employee counts.********
+
+<img width="457" height="583" alt="image" src="https://github.com/user-attachments/assets/dcc52ff3-30f1-43d4-898d-78985b85a70b" />
 
 
 
