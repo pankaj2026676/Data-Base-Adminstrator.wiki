@@ -145,7 +145,26 @@ For HR schema, use a LEFT JOIN:
 <img width="457" height="583" alt="image" src="https://github.com/user-attachments/assets/dcc52ff3-30f1-43d4-898d-78985b85a70b" />
 
 
+******11. Display employees hired after their manager was hired.******
 
+Use a self-join because the employee and manager are both in the EMPLOYEES table.
+Easy explanation
+e = Employee
+m = Manager
+e.manager_id = m.employee_id → finds the employee's manager.
+e.hire_date > m.hire_date → employee was hired after the manager.
+
+******SELECT e.employee_id,******
+       ******e.first_name,******
+       ******e.hire_date,******
+       ******m.first_name AS manager_name,******
+       ******m.hire_date AS manager_hire_date******
+******FROM employees e******
+******JOIN employees m******
+  ******ON e.manager_id = m.employee_id******
+******WHERE e.hire_date > m.hire_date;******
+
+<img width="1223" height="795" alt="image" src="https://github.com/user-attachments/assets/9668496b-ec59-461a-9786-3191b443354a" />
 
 
 
