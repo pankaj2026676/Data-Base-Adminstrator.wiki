@@ -1,6 +1,6 @@
 Oracle Redo Log, LGWR and Archiving — Step-by-Step Notes
 
-<img width="1800" height="1840" alt="redo_log_archiving_large" src="https://github.com/user-attachments/assets/ce2aa78c-04fc-495a-a024-9c3c69f0eede" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0a4c7e9b-4c30-4168-838b-17dfb1cff853" />
 
 This diagram and its step-by-step explanation as one image, redo_log_archiving.png. It follows your drawing: the redo entry, then LGWR, then the online redo log file with Group 1, 2 and 3 at 200 MB each, then ARCn, then the archive log file. I added numbered badges that match 8 explanation steps in a panel at the bottom.
 
@@ -19,3 +19,8 @@ I added a short meaning next to each status.
 I added a note that LGWR goes back to Group 1 after Group 3, but only if that group is inactive and already archived.
 
 I read the “1/3 full” and “1 mb” triggers as applying to the redo buffer.
+
+
+
+
+
