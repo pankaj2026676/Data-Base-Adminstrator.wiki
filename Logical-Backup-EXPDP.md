@@ -44,7 +44,7 @@ Terminal 1. Now we run ****(!expdp system/oracle directory=sha dumpfile=scott.dm
 
 <img width="1671" height="778" alt="image" src="https://github.com/user-attachments/assets/e3cff7d6-e39f-4dbd-927e-05959d73dc8c" />
 
-Terminal 1. And after that we will take tablespaces backup by using the command (********!expdp system/oracle directory=sha dumpfile=tbs_users.dmp logfile=tbs_users.log tablespaces_users********)
+Terminal 1. And after that we will take tablespaces backup by using the command (********!expdp system/oracle directory=sha dumpfile=tbs_users.dmp logfile=tbs_users.log tablespaces=users********)
 
 <img width="1378" height="768" alt="image" src="https://github.com/user-attachments/assets/0d0ed802-be17-4756-8cc1-7c15d51c62d3" />
 
