@@ -98,21 +98,37 @@ CREATE SPFILE='/u02/spfileprod.ora'
 FROM PFILE='/u02/initprod.ora';
 
 
-<html>
-<body>
-<!--StartFragment--><h2><strong>9. Complete Practical Command Revision</strong></h2><p>Keep these commands in your practical notebook.</p><div><div>
-Task | Command
--- | --
-Check SPFILE | SHOW PARAMETER SPFILE;
-Create default PFILE | CREATE PFILE FROM SPFILE;
-Create PFILE at location | CREATE PFILE='/u02/initprod.ora' FROM SPFILE;
-Create default SPFILE | CREATE SPFILE FROM PFILE;
-Create SPFILE at location | CREATE SPFILE='/u02/spfileprod.ora' FROM PFILE='/u02/initprod.ora';
 
-</div></div><h2><strong>10. Important DBA Interview Questions</strong></h2><p><span><strong>Q1. What is SPFILE?</strong></span></p><p>SPFILE stands for Server Parameter File. It is a binary file that stores Oracle database initialization parameters.</p><p><span><strong>Q2. What is PFILE?</strong></span></p><p>PFILE is a text-based initialization parameter file that can be manually edited.</p><p><span><strong>Q3. What is the main difference between SPFILE and PFILE?</strong></span></p><p>SPFILE is binary and can be modified through SQL commands, whereas PFILE is a text file and can be manually edited.</p><p><span><strong>Q4. How do you check whether Oracle is using SPFILE?</strong></span></p><div><div><pre dir="ltr"><code>SHOW PARAMETER SPFILE;</code></pre></div></div><p><span><strong>Q5. How do you create PFILE from SPFILE?</strong></span></p><div><div><pre dir="ltr"><code>CREATE PFILE FROM SPFILE;</code></pre></div></div><p><span><strong>Q6. How do you create SPFILE from PFILE?</strong></span></p><div><div><pre dir="ltr"><code>CREATE SPFILE FROM PFILE;</code></pre></div></div><p><span><strong>Q7. Can we manually edit SPFILE using VI editor?</strong></span></p><p>No. SPFILE is a binary file. Use SQL commands to modify its parameters. Create a PFILE if manual editing is required.</p><p><span><strong>Q8. Why does a DBA keep a PFILE backup?</strong></span></p><p>It provides a readable backup of database initialization parameters and can help recover or recreate an SPFILE.</p><div></div><h2><strong>11. Practical Lab – Your Oracle 19c VM</strong></h2><p>Practice these tasks in sequence:</p><div><div><p><span><strong>Practical checklist</strong></span></p><div>0/9 completed</div></div><div><div></div></div><div><input type="checkbox" disabled=""><label><span>Connect as SYSDBA</span></label></div><div><input type="checkbox" disabled=""><label><span>Check current SPFILE using SHOW PARAMETER SPFILE</span></label></div><div><input type="checkbox" disabled=""><label><span>Check important database parameters</span></label></div><div><input type="checkbox" disabled=""><label><span>Create PFILE from SPFILE</span></label></div><div><input type="checkbox" disabled=""><label><span>Verify PFILE in /u02/</span></label></div><div><input type="checkbox" disabled=""><label><span>Open PFILE using vi and inspect parameters</span></label></div><div><input type="checkbox" disabled=""><label><span>Create SPFILE from PFILE</span></label></div><div><input type="checkbox" disabled=""><label><span>Verify SPFILE location</span></label></div><div><input type="checkbox" disabled=""><label><span>Understand how Oracle starts using parameter files</span></label></div></div><!--EndFragment-->
-</body>
-</html>
 
+
+******1. Login with sys dba******
+
+******2. Startup Data base******
+
+******3. Create Pfile from SPfile******
+
+<img width="742" height="545" alt="image" src="https://github.com/user-attachments/assets/445430d7-357e-481a-ab6a-0abfd2280f58" />
+
+****Terminal 2.**** 
+******Go to dbs Home location with CAT  cat /u01/app/oracle/product/19.0.0/dbhome_1/dbs******
+and check with ****l -ltr Pfile**** is created at the bottom
+
+<img width="1495" height="761" alt="image" src="https://github.com/user-attachments/assets/c5b475a0-155c-4f71-afcc-df8d90726057" />
+
+
+****Terminal 1.****
+
+Creating Pfile from Spile into u02 directory  
+******SQL> create pfile='/u02/initprod.ora' from spfile;******
+and
+
+******SQL> create spfile='/u02/spfileprod.ora' from pfile='/u02/initprod.ora';******
+
+<img width="1247" height="961" alt="image" src="https://github.com/user-attachments/assets/5c6c9db9-ecff-489d-bbec-69bb9b86bbcb" />
+
+******Terminal 2. To check that the both file are created successfuly in /u02 location******
+
+<img width="1322" height="316" alt="image" src="https://github.com/user-attachments/assets/bba60915-4321-43a1-b1c7-43eaa64d2927" />
 
 
 
