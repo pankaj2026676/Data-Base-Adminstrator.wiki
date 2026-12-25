@@ -81,3 +81,99 @@ PDBs | Individual apartments (PROD, ORCL, SHA…)
 
 <img width="1153" height="786" alt="image" src="https://github.com/user-attachments/assets/9c421d12-d131-44a4-ab7f-ed576936004f" />
 
+To check the all existed database or new database (CDB) was created or not
+Command is = ****cat /etc/oratab****
+
+<img width="1080" height="839" alt="image" src="https://github.com/user-attachments/assets/71b7f11d-4e63-4cd8-a87b-9921af30a22b" />
+
+Now set enviorment using 
+. oraenv
+CDB (SID name)
+sqlplus / as sysdba
+startup
+
+<img width="869" height="584" alt="image" src="https://github.com/user-attachments/assets/dfa6d836-16c5-421e-bcac-e64c449ed804" />
+
+Now check container database using
+****show pdbs;****
+
+<img width="843" height="302" alt="image" src="https://github.com/user-attachments/assets/c60846b8-3d97-4e92-8389-7a44779b4062" />
+
+********All PDBs share the same Oracle instance (SGA + background processes + spfile, control files, redo log files and alert log files).********
+
+<img width="1181" height="697" alt="image" src="https://github.com/user-attachments/assets/6f3ec378-73e6-4645-9eff-be794dad6b6e" />
+
+<img width="1550" height="355" alt="image" src="https://github.com/user-attachments/assets/8ecbc533-aab4-4988-b876-d1aedeb6f73d" />
+
+
+<img width="1379" height="967" alt="image" src="https://github.com/user-attachments/assets/9f6114a7-fc99-4a20-9837-549fb6d611fd" />
+
+**********Now will connect cdb and pdb through listner**********
+******First we need to create listner and tns with name of cdb pdb******
+To know the ip address will use command in oracle user
+
+**********ifconfig********** and we can use localhost.localdomain in both tns and listner
+
+<img width="862" height="505" alt="image" src="https://github.com/user-attachments/assets/d93c2615-091d-4558-9cc7-d02048aa3e04" />
+
+listner creation from sql
+!netmgr  - listner window will open - 
+local  -  +  click
+listner - +  click
+database services  - 
+database 1 - global database name - cdb   SID - cdb, 
+Database 2 - global database name - pdb - SID - cdb
+Go to FILE and save net work configuration.
+
+1.
+<img width="786" height="661" alt="image" src="https://github.com/user-attachments/assets/bb45fcef-3ac0-4374-802f-47614d51d9d0" />
+
+2. database 1
+<img width="787" height="651" alt="image" src="https://github.com/user-attachments/assets/338a70b0-651b-4e1a-bd77-18753f6086e8" />
+
+3. database 2.
+<img width="777" height="654" alt="image" src="https://github.com/user-attachments/assets/72295c95-d1ba-4169-8642-72808e05bf23" />
+
+4. to save go to file and select save network configuration
+<img width="780" height="648" alt="image" src="https://github.com/user-attachments/assets/7a3da6be-4272-467d-b9e6-3758a3fdd08c" />
+
+AND NOW TNS CONFIGURATION
+1. Click on Servicing name than - + (green) - Net service name CDB  - TCP/IP (Internet protocol) - Next - Host name - IP address or Localhost.localdomain - Port number 1521 - next - service name - cdb - finish - file - save network configuration
+2. Same with pdb
+Click on Servicing name than - + (green) - Net service name PDB  - TCP/IP (Internet protocol) - Next - Host name - IP address or Localhost.localdomain - Port number 1521 - next - service name - pdb - finish - file - save network configuration
+
+1.
+<img width="1002" height="648" alt="image" src="https://github.com/user-attachments/assets/98164440-9479-40e0-85bc-4ccdd64ae4da" />
+2.
+<img width="995" height="633" alt="image" src="https://github.com/user-attachments/assets/15ec4c82-55ac-4f6a-ac63-5e00b74f2bce" />
+3.
+<img width="992" height="642" alt="image" src="https://github.com/user-attachments/assets/6e9bb086-09b7-47af-a89d-bc640d78afea" />
+4.
+<img width="993" height="654" alt="image" src="https://github.com/user-attachments/assets/f56e6e72-116d-4a7d-83bc-1b3447e8a352" />
+5. 
+<img width="808" height="675" alt="image" src="https://github.com/user-attachments/assets/6e0c95c9-e347-4fc3-88e6-2c09b60fb3a6" />
+
+<img width="1582" height="955" alt="image" src="https://github.com/user-attachments/assets/d488befe-a671-40fc-8348-8a22f066e7a6" />
+
+<img width="1516" height="527" alt="image" src="https://github.com/user-attachments/assets/a33850bf-ed91-4a57-aebf-62352230ff06" />
+
+<img width="1362" height="898" alt="image" src="https://github.com/user-attachments/assets/bec4bc15-f7dc-4d05-92c6-e6219f2c6b71" />
+
+<img width="1462" height="962" alt="image" src="https://github.com/user-attachments/assets/16daf8ac-8fcb-4d14-af68-4290046a2e5b" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
